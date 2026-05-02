@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
-
+from django.contrib.auth.decorators import login_required
 def index(request):
 
     if request.method == "POST":
@@ -25,6 +25,6 @@ def register(request):
         User.objects.create_user(username=a,password=b)
         return redirect('index')
     return render(request, 'register.html' )
-
+@login_required
 def dashboard(request):
     return render(request, 'dashboard.html')
