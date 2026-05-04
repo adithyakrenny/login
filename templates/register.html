@@ -1,24 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<title>Register</title>
+<style>
+body {
+    font-family: Arial;
+    background: #43cea2;
+}
+.container {
+    width: 300px;
+    margin: 100px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+button {
+    background: green;
+    color: white;
+}
+</style>
 </head>
 <body>
-    <div style="border-radius:50px;justify-content:center;align-items:center;display:flex;height:100vh;">
-        <form method="post">
-        {% csrf_token %}
-            <label for="username">Username:</label><br>
-            <input type="text" id="username" name="username">
-            <br>
-            <label for="password">Password:</label>
-            <br>
-            <input type="password" id="password" name="password">
-            <br><br>
-            <button type="submit">Register</button>
-            <br>
-        </form>
-    </div>
+
+<div class="container">
+<form method="POST">
+    {% csrf_token %}
+    <h2>Register</h2>
+
+    <input type="text" name="username">
+    <input type="password" name="password">
+
+    <button>Register</button>
+</form>
+</div>
+
 </body>
 </html>

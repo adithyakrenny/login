@@ -1,25 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<html>
+<head> <center>NOTES</center>
+<title>Login</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* 🌄 BACKGROUND IMAGE */
+    background: url("https://images.unsplash.com/photo-1492724441997-5dc865305da7") no-repeat center center fixed;
+    background-size: cover;
+}
+.container {
+    width: 300px;
+    margin: 100px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+button {
+    background: blue;
+    color: white;
+}
+</style>
 </head>
 <body>
-    <div style="border-radius:50px;justify-content:center;align-items:center;display:flex;height:100vh;">
-        <form method="POST">
-        {% csrf_token %}
-            <label for="username">Username:</label><br>
-            <input type="text" id="username" name="username">
-            <br>
-            <label for="password">Password:</label>
-            <br>
-            <input type="password" id="password" name="password">
-            <br><br>
-            <button type="submit">Login</button>
-            <br>
-            <a href="{% url 'register' %}">Don't have an account? Register here.</a>
-        </form>
-    </div>
+
+<div class="container">
+<form method="POST">
+    {% csrf_token %}
+    <h2>Login</h2>
+
+    <input type="text" name="username" placeholder="Username">
+    <input type="password" name="password" placeholder="Password">
+
+    <button>Login</button>
+
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <a href="{% url 'register' %}">Register</a>
+</form>
+</div>
+
 </body>
 </html>

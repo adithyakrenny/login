@@ -1,13 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<title>Add Note</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* 🌄 BACKGROUND IMAGE */
+    background: url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* 🌑 OVERLAY */
+.overlay {
+    background: rgba(0, 0, 0, 0.6);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 📦 FORM BOX */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    width: 400px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* TOP LINKS */
+.top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.top a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #333;
+}
+
+/* TITLE */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+</style>
+
 </head>
+
 <body>
-    hiiiiiiiiiiii
-    helooooo
-    
+
+<div class="overlay">
+
+<div class="container">
+
+<div class="top">
+    <a href="{% url 'notes' %}">📒 View Notes</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<h2>➕ Add Note</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="title" placeholder="Title" required>
+
+    <textarea name="content" placeholder="Write your note..." required></textarea>
+
+    <button type="submit">Add Note</button>
+</form>
+
+</div>
+
+</div>
+
 </body>
 </html>
